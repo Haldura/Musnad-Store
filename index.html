@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>متجر مُسند</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="Prototype online shop for Yemeni goods in Arabic and English: honey, raisins, almonds, janbiyas, shawls and printed tees and hoodies. Browse product photos, search, design a shirt with your own phrase or Musnad script, fill a cart, send the order as a WhatsApp message when the owner accepts orders, read the privacy policy and terms; the owner can add, edit, hide and delete products and set shipping fees. Gold Musnad logo on dark green, bold colour blocks in emerald, orange, yellow and pink with a stained-glass Sana'a window. Storefront, e-commerce mockup.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="عسل وزبيب ولوز وجنابي وشيلان يمنية، وملابس بعبارات يمنية تختارها أو تكتبها بنفسك.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="مُسند Musnad"><meta property="og:title" content="متجر مُسند: من اليمن إلى باب بيتك في أمريكا"><meta property="og:description" content="عسل وزبيب ولوز وجنابي وشيلان يمنية، وملابس بعبارات يمنية تختارها أو تكتبها بنفسك."><meta property="og:locale" content="ar_YE"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#064e3b">
+<link rel="icon" type="image/png" href="logo/icon.png"><link rel="apple-touch-icon" href="logo/touch.png">
+<link rel="preload" href="fonts/rubik-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+<a class="logo" href="#home" aria-label="مُسند Musnad"><img src="logo/mark.png" width="91" height="220" alt="" class="mk"><img src="logo/ar.png" width="437" height="130" alt="" class="wa"><img src="logo/en.png" width="471" height="60" alt="" class="we"></a>
+<nav><a href="#shop" data-t="shop">المنتجات</a><a href="#design" data-t="design">صمّم قطعتك</a></nav>
+<button id="lang" data-a="lang">English</button>
+<button id="cartB" data-a="cart"><span data-t="cart">السلة</span><span id="cartN">0</span></button>
+</header>
+
+<main id="store">
+<section class="hero band">
+<div class="say"><h1 data-t="h1">من اليمن إلى باب بيتك في أمريكا</h1>
+<p data-t="lead">عسل وزبيب ولوز وجنابي وشيلان، وملابس تحمل عبارات يمنية تختارها أو تكتبها بنفسك.</p>
+<div class="go"><a class="btn white big" href="#shop" data-t="browse">تسوّق الآن</a><a class="alt" href="#design" data-t="orDesign">أو صمّم قطعتك</a></div></div>
+<div class="win"><svg id="qam" viewBox="0 0 600 470" role="img" aria-label="قمرية صنعانية"></svg></div>
+<div id="tiles"></div>
+</section>
+<section class="band" id="shop">
+<h2 data-t="shop">المنتجات</h2>
+<div class="tools"><div class="chips" id="chips"></div><input id="q" type="search" autocomplete="off"></div>
+<div class="grid" id="grid" aria-live="polite"></div>
+<p class="note" id="sample" style="margin-top:26px" data-t="sample">المنتجات والأسعار والصور هنا عينات للتجربة.</p>
+</section>
+<svg class="gyps" aria-hidden="true"><defs><pattern id="zz" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 6 14 20 28 6" fill="none" stroke="#fff" stroke-width="4"/><path d="M0 26h28" stroke="#fff" stroke-width="3"/></pattern></defs><rect x="-28" width="110%" height="28" fill="url(#zz)"/></svg>
+<section class="band studio" id="design">
+<h2 data-t="design">صمّم قطعتك</h2>
+<div class="in"><div id="prev"></div><div>
+<fieldset><legend data-t="piece">القطعة</legend><div class="opts" id="oKind"></div></fieldset>
+<fieldset><legend data-t="color">اللون</legend><div class="opts" id="oColor"></div></fieldset>
+<fieldset><legend data-t="ready">عبارة جاهزة</legend><div class="opts" id="oPhrase"></div></fieldset>
+<fieldset><label for="stext" data-t="own">أو اكتب عبارتك (حتى 3 أسطر)</label><textarea id="stext" rows="3" maxlength="60"></textarea></fieldset>
+<fieldset><legend data-t="font">الخط</legend><div class="opts" id="oFont"></div></fieldset>
+<fieldset><legend data-t="size">المقاس</legend><div class="opts" id="oSize"></div></fieldset>
+<div class="sum"><span class="price" id="sprice"></span><button class="btn white" data-a="addCustom" data-t="add">أضف للسلة</button></div>
+</div></div>
+</section>
+</main>
+
+<main id="admin" class="band" hidden>
+<div class="ahead"><div><h1 data-t="admin">إدارة المنتجات</h1><p class="note" id="amode"></p></div>
+<button class="btn" id="newB" data-a="new" data-t="newp">إضافة منتج</button></div>
+<form id="sf" novalidate hidden><h2 data-t="setT">الطلبات والشحن</h2>
+<label class="ck"><input id="s-open" type="checkbox"><span data-t="sOpen">استقبال الطلبات عبر واتساب</span></label>
+<p class="note" data-t="sHelp"></p>
+<div class="fs"><label><span data-t="sShip">رسوم الشحن داخل كاليفورنيا</span><input id="s-ship" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<label><span data-t="sFree">شحن مجاني داخل كاليفورنيا من</span><input id="s-free" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<label><span data-t="sShipO">رسوم الشحن لباقي الولايات</span><input id="s-shipOut" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<label><span data-t="sFreeO">شحن مجاني لباقي الولايات من</span><input id="s-freeOut" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<label><span data-t="sTee">سعر تيشيرت التصميم الخاص</span><input id="s-tee" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<label><span data-t="sHoodie">سعر هودي التصميم الخاص</span><input id="s-hoodie" type="number" min="0" step="0.01" inputmode="decimal"></label></div>
+<button class="btn" id="ssave" data-t="save">حفظ</button></form>
+<input id="aq" type="search" autocomplete="off">
+<div id="alist"></div>
+</main>
+
+<main id="page" class="band" hidden></main>
+
+<footer class="band"><div class="fl"><img src="logo/full.png" width="433" height="660" loading="lazy" alt="مُسند Musnad"><p id="foot">نموذج تجريبي: لا يستقبل دفعًا ولا طلبات حقيقية.</p></div>
+<div><a class="btn white" href="#shop" data-t="browse">تسوّق الآن</a></div>
+<nav class="legal"><a href="#privacy" data-t="privacy">سياسة الخصوصية</a><a href="#terms" data-t="terms">الشروط والأحكام</a><a href="#manage" id="flink" data-t="admin" hidden>إدارة المنتجات</a></nav></footer>
+
+<dialog id="pd"></dialog>
+<dialog id="cd"></dialog>
+<dialog id="fd"><button class="x" data-a="close" aria-label="×">×</button><form id="pf" novalidate>
+<h2 class="w" id="ftitle"></h2>
+<label><span data-t="nAr">الاسم بالعربي</span><input id="f-ar" required maxlength="80" dir="rtl"></label>
+<label><span data-t="nEn">الاسم بالإنجليزي</span><input id="f-en" required maxlength="80" dir="ltr"></label>
+<label><span data-t="cat">القسم</span><select id="f-cat"></select></label>
+<label><span data-t="look">الرسم المؤقت</span><select id="f-art"></select></label>
+<label><span data-t="pr">السعر بالدولار</span><input id="f-price" type="number" min="0" step="0.01" required inputmode="decimal"></label>
+<label><span data-t="st">الكمية المتوفرة</span><input id="f-stock" type="number" min="0" step="1" required inputmode="numeric"></label>
+<label class="w"><span data-t="dAr">الوصف بالعربي</span><textarea id="f-dAr" rows="2" maxlength="600" dir="rtl"></textarea></label>
+<label class="w"><span data-t="dEn">الوصف بالإنجليزي</span><textarea id="f-dEn" rows="2" maxlength="600" dir="ltr"></textarea></label>
+<label><span data-t="szs">المقاسات (اختياري)</span><input id="f-sizes" placeholder="S, M, L, XL" dir="ltr"></label>
+<label><span data-t="tone">اللون</span><input id="f-tone" type="color"></label>
+<label class="w"><span data-t="prn">العبارة المطبوعة (للملابس)</span><textarea id="f-print" rows="2" maxlength="60"></textarea></label>
+<label class="w" id="upl"><span data-t="photo">صورة المنتج</span><input id="f-img" type="file" accept="image/png,image/jpeg,image/webp"><small id="imgs"></small></label>
+<button type="button" class="btn line w" id="rmimg" data-a="rmimg" data-t="rmimg">إزالة الصورة</button>
+<label class="ck w"><input id="f-active" type="checkbox"><span data-t="vis">ظاهر في المتجر</span></label>
+<div class="w" style="display:flex;gap:10px"><button class="btn" id="fsave" data-t="save">حفظ</button><button type="button" class="btn line" data-a="close" data-t="cancel">إلغاء</button></div>
+</form></dialog>
+<section id="notice" hidden aria-labelledby="ntext"><p id="ntext" data-t="notice">لا نستخدم كوكيز تتبّع. نحفظ السلة واللغة في متصفحك فقط.</p><div><button class="btn" data-a="okNotice" data-t="ok">حسنًا</button><a href="#privacy" data-t="privacy">سياسة الخصوصية</a></div></section>
+<div id="toast" role="status" popover="manual" hidden></div>
+<script src="art.js"></script>
+<script src="pages.js"></script>
+<script src="app.js"></script>
+</body></html>
