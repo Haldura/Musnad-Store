@@ -22,4 +22,8 @@ Then open http://localhost:8000. Opening `index.html` directly does not load the
 | `photos/` | Product photos: `name.jpg` and a smaller `name-s.jpg` |
 | `logo/`, `fonts/` | Logo files and self-hosted fonts |
 
-The product management page saves to a shared database only on the claude.ai version. Anywhere else its changes stay in that one browser, so edit the JSON files instead.
+## Hosting
+
+The site runs on GitHub Pages at https://haldura.github.io/Musnad-Store/. To change products, prices or shipping there, edit `products.json` and `store.json`; the site updates a minute or two after the change reaches `main`.
+
+Product management is hidden on that site. It works on the claude.ai version, which has its own database, and on `localhost`, where changes stay in that one browser. `404.html` and the share tags in `index.html` contain the site address, so update them if the store moves to its own domain.

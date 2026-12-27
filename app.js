@@ -1,5 +1,8 @@
 {
 const $ = id => document.getElementById(id);
+// Where the page runs: 'claude' (shared database), 'dev' (your own computer) or 'web' (GitHub Pages or any other host).
+// On the web, products and fees come only from products.json and store.json, and product management is off.
+const HOST = window.claude?.use ? 'claude' : /^(localhost|127\.0\.0\.1)?$/.test(location.hostname) ? 'dev' : 'web';
 const PHONE = '16618665659'; // the store's WhatsApp number, shown to customers
 // Owner settings: accepting orders, custom garment prices, and shipping fee + free-shipping minimum
 // inside California (ship, free) and for other states (shipOut, freeOut). Empty fee = agreed on WhatsApp.
@@ -127,11 +130,11 @@ function drawAll() {
 let shown = null;
 function route() {
   const h = location.hash.slice(1), store = ['', 'home', 'store', 'shop', 'design'].includes(h) || h.startsWith('comment-');
-  const v = store ? 'store' : h === 'manage' ? 'admin' : 'page', key = v === 'page' ? (Object.hasOwn(PAGES, h) ? h : 'missing') : v;
+  const v = store ? 'store' : h === 'manage' && HOST !== 'web' ? 'admin' : 'page', key = v === 'page' ? (Object.hasOwn(PAGES, h) ? h : 'missing') : v;
   for (const id of ['store', 'admin', 'page']) $(id).hidden = id !== v;
   if (v === 'page') {
     const p = PAGES[key];
-    $('page').innerHTML = `<h1>${pick(p.title)}</h1>${pick(p.date) ? `<p class="note">${pick(p.date)}</p>` : ''}${p.body.filter(x => x[2] === undefined || x[2] === shop.open).map(([a, b]) => `${pick(a) ? `<h2>${pick(a)}</h2>` : ''}<p>${pick(b)}</p>`).join('')}<a class="btn" href="#shop">${t('browse')}</a>`;
+    $('page').innerHTML = `<h1>${pick(p.title)}</h1>${pick(p.date) ? `<p class="note">${pick(p.date)}</p>` : ''}${p.body.filter(x => x[2] === undefined || x[2] === shop.open || x[2] === HOST).map(([a, b]) => `${pick(a) ? `<h2>${pick(a)}</h2>` : ''}<p>${pick(b)}</p>`).join('')}<a class="btn" href="#shop">${t('browse')}</a>`;
   }
   document.title = (v === 'store' ? '' : (v === 'admin' ? t('admin') : pick(PAGES[key].title)) + ' | ') + (S.lang ? 'Musnad store' : 'متجر مُسند');
   if (key !== shown) { const first = shown === null; shown = key; if (v !== 'store' || h === 'home') scrollTo(0, 0); else if (h && !first || ['shop', 'design'].includes(h)) $(h)?.scrollIntoView(); } else if (h === 'home') scrollTo(0, 0);
@@ -257,8 +260,9 @@ async function connect() {
     if (mode === 'wait') { mode = 'local'; setItems(saved); }
   };
   const sample = () => fetch('products.json').then(r => r.json()).catch(() => []);
-  setShop({ ...await fetch('store.json').then(r => r.json()).catch(() => ({})), ...(window.claude?.use ? {} : mem.get('shop', {})) });
-  if (!window.claude?.use) return local();
+  setShop({ ...await fetch('store.json').then(r => r.json()).catch(() => ({})), ...(HOST === 'dev' ? mem.get('shop', {}) : {}) });
+  if (HOST === 'web') { mode = 'read'; return setItems(await sample()); }
+  if (HOST === 'dev') return local();
   const slow = setTimeout(async () => { if (!items.length) { const a = await sample(); if (mode === 'wait' && !items.length) setItems(a); } }, 1500); // view only until the database answers
   window.claude.use('assets').then(a => { assets = a; }).catch(() => {});
   db = await window.claude.use('db').catch(() => null);
